@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111713">
+  <title>Antiquarium — MTG Collection</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar"><a class="brand" href="./index.html" aria-label="Antiquarium home"><span class="brand-mark" aria-hidden="true">✳</span><span>Antiquarium</span></a><nav class="site-nav" aria-label="Main navigation"><a class="nav-link active" href="./index.html" aria-current="page">Discover</a><a class="nav-link" href="./collection.html">Collection</a></nav><div class="topbar-meta"><span class="status-dot"></span> Your personal card archive</div></header>
+    <main id="top">
+      <section class="hero" aria-labelledby="page-title"><div class="eyebrow"><span class="eyebrow-rule"></span> THE GATHERING PLACE</div><h1 id="page-title">Every card has<br><em>a place.</em></h1><p class="hero-copy">Find a printing, add it to your collection, and keep your library close.</p></section>
+      <section class="workspace discover-workspace" aria-label="Card search">
+        <div class="search-column"><div class="section-heading"><div><span class="section-index">01 / DISCOVER</span><h2>Find a card</h2></div><span class="heading-flourish" aria-hidden="true">⌕</span></div>
+          <form id="search-form" role="search"><label class="sr-only" for="card-query">Search Magic cards</label><div class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><input id="card-query" type="search" placeholder="Card name or search terms…" autocomplete="off"><button class="search-submit" type="submit">Search <span aria-hidden="true">↗</span></button></div><p class="search-hint">Try a name, or a query like <button class="query-example" type="button" data-query="t:dragon">t:dragon</button></p></form>
+          <div id="search-status" class="status-message" aria-live="polite">Search the card catalog to get started.</div><div id="search-results" class="card-grid" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+    <footer><span>MADE FOR YOUR MAGIC</span><span>Card data and images provided by <a href="https://scryfall.com" target="_blank" rel="noreferrer">Scryfall</a></span></footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111713">
+  <title>Your Collection — Antiquarium</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar"><a class="brand" href="./index.html" aria-label="Antiquarium home"><span class="brand-mark" aria-hidden="true">✳</span><span>Antiquarium</span></a><nav class="site-nav" aria-label="Main navigation"><a class="nav-link" href="./index.html">Discover</a><a class="nav-link active" href="./collection.html" aria-current="page">Collection</a></nav><div class="topbar-meta"><span class="status-dot"></span> Your personal card archive</div></header>
+    <main id="top">
+      <section class="hero" aria-labelledby="page-title"><div class="eyebrow"><span class="eyebrow-rule"></span> YOUR PERSONAL ARCHIVE</div><h1 id="page-title">A place for<br><em>every card.</em></h1><p class="hero-copy">Your collection, gathered in one place. Add or remove copies as your library grows.</p></section>
+      <section class="collection-page" aria-labelledby="collection-title">
+        <div class="section-heading collection-heading"><div><span class="section-index">01 / YOUR LIBRARY</span><h2 id="collection-title">Collection <span id="collection-total" class="total-badge">0</span></h2></div><span class="heading-flourish collection-flourish" aria-hidden="true">✳</span></div>
+        <div id="collection-list" class="collection-list" aria-live="polite"></div>
+        <div class="collection-footnote"><span class="footnote-mark">✳</span><span>Your collection is saved in this browser.</span></div>
+      </section>
+    </main>
+    <footer><span>MADE FOR YOUR MAGIC</span><span>Card data and images provided by <a href="https://scryfall.com" target="_blank" rel="noreferrer">Scryfall</a></span></footer>
+  </div>
+</body>
+</html>
