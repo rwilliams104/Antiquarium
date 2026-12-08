@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111713">
+  <title>Deck Builder — Antiquarium</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./deckbuilder.js"></script>
+  <style>
+    .deck-page{border-top:1px solid var(--line);padding:35px 0 70px}.deck-toolbar{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin-bottom:24px}.deck-control{display:grid;gap:7px;color:var(--muted);font:10px var(--mono);letter-spacing:.06em}.deck-control input,.deck-control select{min-width:190px;background:#151b17;color:var(--text);border:1px solid #39443b;padding:11px;font:12px var(--sans)}.deck-control select:focus,.deck-control input:focus{outline:1px solid var(--accent)}.deck-search{display:flex;gap:8px;flex:1;min-width:min(100%,300px)}.deck-search input{flex:1;min-width:0;background:#151b17;color:var(--text);border:1px solid #39443b;padding:11px}.deck-search button,.deck-add,.deck-remove{border:1px solid #46533d;background:var(--accent-dark);color:var(--accent);padding:9px 12px;cursor:pointer;font-size:11px}.deck-search button{background:var(--accent);color:#1c2618;font-weight:700}.deck-message{color:var(--muted);font-size:12px;min-height:18px;margin:12px 0}.deck-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:30px}.deck-result{background:var(--panel);border:1px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:6px}.deck-result-name,.deck-card-name{font-size:12px;font-weight:600}.deck-card-meta{font:9px var(--mono);color:#899187}.deck-result .deck-add{margin-top:auto}.deck-summary{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:22px;margin-top:18px}.deck-summary h2{font:500 26px/1.1 var(--serif);margin:0}.deck-count{font:11px var(--mono);color:var(--accent)}.deck-validation{margin:18px 0;padding:14px 16px;border:1px solid #39443b;background:#151b17;color:var(--muted);font-size:12px;line-height:1.6}.deck-validation ul{margin:7px 0 0;padding-left:18px}.deck-validation .ok{color:var(--accent)}.deck-validation .issue{color:#e8a58e}.deck-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:9px}.deck-card{display:grid;grid-template-columns:1fr auto;gap:7px 10px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}.deck-card-info{min-width:0}.deck-card-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.deck-price{display:block;color:var(--accent);font:10px var(--mono);margin-top:5px}.deck-card-controls{display:flex;align-items:center;gap:7px}.deck-qty{font:11px var(--mono);min-width:16px;text-align:center}.deck-remove{padding:4px 8px}.deck-empty{color:var(--muted);padding:22px;border:1px dashed var(--line);font-size:12px}@media(max-width:520px){.deck-toolbar{align-items:stretch}.deck-control{flex:1}.deck-control select{min-width:0}.deck-search{min-width:100%}.deck-list{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar"><a class="brand" href="./index.html" aria-label="Antiquarium home"><span class="brand-mark" aria-hidden="true">✳</span><span>Antiquarium</span></a><nav class="site-nav" aria-label="Main navigation"><a class="nav-link" href="./index.html">Discover</a><a class="nav-link active" href="./deck.html" aria-current="page">Deck Builder</a><a class="nav-link" href="./collection.html">Collection</a></nav><div class="topbar-meta"><span class="status-dot"></span> Your personal card archive</div></header>
+    <main id="top">
+      <section class="hero" aria-labelledby="page-title"><div class="eyebrow"><span class="eyebrow-rule"></span> BUILD AND CHECK</div><h1 id="page-title">Shape your<br><em>next deck.</em></h1><p class="hero-copy">Choose a format, find cards, and see legality issues as your list takes shape.</p></section>
+      <section class="deck-page" aria-label="Deck builder">
+        <div class="deck-toolbar">
+          <label class="deck-control" for="deck-format">FORMAT<select id="deck-format"><option value="standard">Standard</option><option value="pioneer">Pioneer</option><option value="modern">Modern</option><option value="legacy">Legacy</option><option value="vintage">Vintage</option><option value="pauper">Pauper</option><option value="commander">Commander</option><option value="historic">Historic</option><option value="timeless">Timeless</option></select></label>
+          <form class="deck-search" id="deck-search-form" role="search"><label class="sr-only" for="deck-query">Search cards to add</label><input id="deck-query" type="search" placeholder="Search cards to add…" autocomplete="off"><button type="submit">Search</button></form>
+        </div>
+        <div id="deck-search-status" class="deck-message" aria-live="polite">Search for cards to add to your deck.</div>
+        <div id="deck-search-results" class="deck-results" aria-live="polite"></div>
+        <section aria-labelledby="deck-title"><div class="deck-summary"><h2 id="deck-title">Your deck</h2><span class="deck-count" id="deck-count">0 cards</span></div><div id="deck-validation" class="deck-validation" aria-live="polite"></div><div id="deck-list" class="deck-list"></div></section>
+      </section>
+    </main>
+    <footer><span>MADE FOR YOUR MAGIC</span><span>Card data and prices provided by <a href="https://scryfall.com" target="_blank" rel="noreferrer">Scryfall</a></span></footer>
+  </div>
+</body>
+</html>

@@ -54,6 +54,26 @@ export function removeCard(id) {
   return getCollection();
 }
 
+/** Update price metadata for saved printings without changing quantity or identity. */
+export function updateCardMetadata(updates) {
+  const allowed = new Set(["usdPrice", "usdFoilPrice", "priceUpdatedAt"]);
+  let changed = false;
+  for (const update of updates ?? []) {
+    const entry = memoryCollection.find((item) => item.card.id === update?.id);
+    if (!entry) continue;
+    let entryChanged = false;
+    for (const key of allowed) {
+      if (Object.hasOwn(update.fields ?? {}, key) && entry.card[key] !== update.fields[key]) {
+        entry.card[key] = update.fields[key];
+        entryChanged = true;
+      }
+    }
+    changed ||= entryChanged;
+  }
+  if (changed) persist();
+  return getCollection();
+}
+
 /** Subscribe to collection changes. Returns an unsubscribe function. */
 export function subscribe(callback) {
   if (typeof callback !== "function") throw new TypeError("Listener must be a function.");
